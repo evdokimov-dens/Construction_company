@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>СК ДомСтрой – строительство домов под ключ в Перми</title>
+    <meta
+      name="description"
+      content="Строительная компания в Перми. Частные дома, коттеджи, кирпичная кладка, металлоконструкции, реконструкция храма, подпорные стенки. Более 30 объектов. Работаем по Перми и краю."
+    />
+    <meta
+      name="keywords"
+      content="строительство домов Пермь, строительная компания Пермь, частные дома под ключ, кирпичная кладка, металлоконструкции, реконструкция храма, подпорные стенки"
+    />
+    <meta name="author" content="СК ДомСтрой" />
+    <!-- Open Graph для соцсетей -->
+    <meta property="og:title" content="СК ДомСтрой – строительство домов в Перми" />
+    <meta
+      property="og:description"
+      content="Строим дома и выполняем работы любой сложности. Индивидуальный подход, соблюдение сроков."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://домстройпермь.рф" />
+    <meta property="og:image" content="img/header_photo.jpg" />
+    <!-- Favicon (можно заменить) -->
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
+    <!-- Normalize.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" />
+    <!-- Font Awesome 6 (бесплатный) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Fancybox 5 (стили и скрипты) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" />
+    <!-- Подключаем наш CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="container header__container">
+        <div class="logo">
+          <span class="logo__name">СК ДомСтрой</span>
+          <span class="logo__year">с 2009</span>
+        </div>
+        <div class="header__contacts">
+          <a href="tel:+79123456789" class="header__phone"><i class="fas fa-phone-alt"></i> +7 (912) 345-67-89</a>
+          <div class="header__socials">
+            <a href="#" target="_blank" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#" target="_blank" aria-label="VK"><i class="fab fa-vk"></i></a>
+          </div>
+          <button class="header__callback-btn btn btn--small" id="callbackBtn">Заказать звонок</button>
+        </div>
+        <!-- Бургер-меню для мобильных (чистый CSS) -->
+        <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+      </div>
+      <nav class="nav">
+        <div class="container nav__container">
+          <ul class="nav__list">
+            <li><a href="#completed">Готовые дома</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#advantages">Преимущества</a></li>
+            <li><a href="#contact">Контакты</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero секция с фото и слоганом -->
+      <section class="hero">
+        <div class="container hero__container">
+          <div class="hero__content">
+            <h1 class="hero__title">Построим дом вашей мечты <br />в Перми и крае</h1>
+            <p class="hero__subtitle">
+              Индивидуальное проектирование, строгий контроль качества и соблюдение сроков. Работаем с 2009 года.
+            </p>
+            <div class="hero__buttons">
+              <a href="#contact" class="btn btn--primary">Получить консультацию</a>
+              <a href="#completed" class="btn btn--outline">Наши работы</a>
+            </div>
+          </div>
+          <div class="hero__image">
+            <img src="img/header_photo.jpg" alt="Современный дом в лесу - построен компанией СК ДомСтрой" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Блок выполненных работ (готовые дома) -->
+      <section class="completed" id="completed">
+        <div class="container">
+          <h2 class="section-title">Построенные дома</h2>
+          <p class="section-subtitle">Реальные проекты, которые мы реализовали под ключ</p>
+          <div class="projects-grid" id="housesGrid">
+            <!-- Заполнится через JS, либо вставим статически для наглядности -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Блок других работ -->
+      <section class="services" id="services">
+        <div class="container">
+          <h2 class="section-title">Другие виды работ</h2>
+          <p class="section-subtitle">Профессионально выполняем широкий спектр задач</p>
+          <div class="services-grid" id="servicesGrid">
+            <!-- Заполнится через JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Преимущества и этапы -->
+      <section class="advantages" id="advantages">
+        <div class="container">
+          <h2 class="section-title">Почему выбирают нас</h2>
+          <div class="advantages-grid">
+            <div class="advantage-card">
+              <i class="fas fa-calendar-check advantage-icon"></i>
+              <h3>Соблюдение сроков</h3>
+              <p>Чёткое планирование и контроль на каждом этапе. Сдаём объекты вовремя.</p>
+            </div>
+            <div class="advantage-card">
+              <i class="fas fa-hard-hat advantage-icon"></i>
+              <h3>Опытная команда</h3>
+              <p>Штатные специалисты с профильным образованием и многолетним стажем.</p>
+            </div>
+            <div class="advantage-card">
+              <i class="fas fa-cubes advantage-icon"></i>
+              <h3>Качественные материалы</h3>
+              <p>Работаем только с проверенными поставщиками, гарантируем долговечность.</p>
+            </div>
+            <div class="advantage-card">
+              <i class="fas fa-file-signature advantage-icon"></i>
+              <h3>Прозрачный договор</h3>
+              <p>Фиксируем все этапы, стоимость и сроки. Никаких скрытых платежей.</p>
+            </div>
+          </div>
+
+          <div class="steps">
+            <h3 class="steps-title">Этапы строительства</h3>
+            <div class="steps-grid">
+              <div class="step">
+                <span class="step-number">1</span>
+                <p>Встреча, замеры, проектирование</p>
+              </div>
+              <div class="step">
+                <span class="step-number">2</span>
+                <p>Составление сметы и договора</p>
+              </div>
+              <div class="step">
+                <span class="step-number">3</span>
+                <p>Фундаментные работы</p>
+              </div>
+              <div class="step">
+                <span class="step-number">4</span>
+                <p>Возведение стен и кровли</p>
+              </div>
+              <div class="step">
+                <span class="step-number">5</span>
+                <p>Инженерные системы</p>
+              </div>
+              <div class="step">
+                <span class="step-number">6</span>
+                <p>Отделка и сдача объекта</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Форма обратной связи -->
+      <section class="contact" id="contact">
+        <div class="container contact__container">
+          <div class="contact__info">
+            <h2 class="contact__title">Свяжитесь с нами</h2>
+            <p class="contact__text">
+              Оставьте заявку — мы перезвоним в течение 15 минут и подробно ответим на все вопросы.
+            </p>
+            <ul class="contact__list">
+              <li><i class="fas fa-map-marker-alt"></i> г. Пермь, ул. Строителей, 1</li>
+              <li><i class="fas fa-phone"></i> <a href="tel:+79123456789">+7 (912) 345-67-89</a></li>
+              <li><i class="fas fa-envelope"></i> <a href="mailto:info@domstroy59.ru">info@domstroy59.ru</a></li>
+              <li>
+                <i class="fab fa-telegram"></i> <a href="#">Telegram</a> | <i class="fab fa-vk"></i> <a href="#">VK</a>
+              </li>
+            </ul>
+          </div>
+          <form class="contact__form" id="contactForm">
+            <input type="text" name="name" placeholder="Ваше имя" required />
+            <input type="tel" name="phone" placeholder="Телефон" required />
+            <input type="email" name="email" placeholder="Email (необязательно)" />
+            <textarea name="message" placeholder="Сообщение (необязательно)" rows="3"></textarea>
+            <div class="form-agreement">
+              <input type="checkbox" id="agree" checked required />
+              <label for="agree">Согласие на обработку персональных данных</label>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">Отправить заявку</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__container">
+        <div class="footer__info">
+          <div class="logo">
+            <span class="logo__name">СК ДомСтрой</span>
+            <span class="logo__year">с 2009</span>
+          </div>
+          <p class="footer__address">г. Пермь, ул. Строителей, 1</p>
+          <p class="footer__phone"><a href="tel:+79123456789">+7 (912) 345-67-89</a></p>
+          <div class="footer__socials">
+            <a href="#" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-vk"></i></a>
+          </div>
+        </div>
+        <div class="footer__links">
+          <h4>Услуги</h4>
+          <ul>
+            <li>Проектирование</li>
+            <li>Строительство домов</li>
+            <li>Кирпичная кладка</li>
+            <li>Металлоконструкции</li>
+            <li>Реконструкция храма</li>
+            <li>Подпорные стены</li>
+          </ul>
+        </div>
+        <div class="footer__policy">
+          <p>&copy; 2025 СК ДомСтрой. Все права защищены.</p>
+          <a href="#" target="_blank">Политика конфиденциальности</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Скрипты: сначала Fancybox, потом наш -->
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>
