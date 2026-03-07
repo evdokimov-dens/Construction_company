@@ -51,9 +51,9 @@
             ></a>
           </div>
         </div>
-        <button class="burger" aria-label="Меню"><span></span><span></span><span></span></button>
+        <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
       </div>
-      <nav class="nav">
+      <nav class="nav" id="nav">
         <div class="container nav__container">
           <ul class="nav__list">
             <li><a href="#completed">Готовые дома</a></li>
@@ -65,6 +65,8 @@
         </div>
       </nav>
     </header>
+    <!-- Оверлей для мобильного меню -->
+    <div class="overlay" id="overlay"></div>
 
     <main>
       <!-- Hero секция -->
@@ -122,7 +124,6 @@
             <div class="all-service-item"><i class="fas fa-pencil-ruler"></i> Проектирование</div>
             <div class="all-service-item"><i class="fas fa-home"></i> Строительство домов под ключ</div>
             <div class="all-service-item"><i class="fas fa-fill-drip"></i> Монолитные работы</div>
-            <!-- заменено на fa-fill-drip -->
             <div class="all-service-item"><i class="fas fa-mountain"></i> Подпорные стены</div>
             <div class="all-service-item"><i class="fas fa-water"></i> Дренажные системы</div>
             <div class="all-service-item"><i class="fas fa-border-all"></i> Заборы</div>
@@ -242,8 +243,8 @@
     <footer class="footer">
       <div class="container footer__container">
         <div class="footer__info">
-          <div class="logo_f">
-            <img src="img/logo.jpg" alt="СК ДомСтрой" class="logo__img_f" />
+          <div class="logo">
+            <img src="img/logo.jpg" alt="СК ДомСтрой" class="logo__img" />
           </div>
           <p class="footer__address">Пермский край, пос. Пальники, пер. Тихий, д. 12</p>
           <p class="footer__phone"><a href="tel:+79123456789">+7 (912) 345-67-89</a></p>

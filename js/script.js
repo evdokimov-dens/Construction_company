@@ -1,11 +1,8 @@
 Fancybox.bind("[data-fancybox]", {});
 
 const images = {
-  // Готовые дома (после перераспределения)
   house1: Array.from({ length: 42 - 37 + 1 }, (_, i) => `img/${37 + i}.jpg`), // 37-42
-  // house2 удалён, его фото и часть house4 перенесены в house3
   house3: (() => {
-    // 43-49 (бывший house2) + 50-53 (исходный house3) + 54-64 (из house4)
     const part1 = Array.from({ length: 49 - 43 + 1 }, (_, i) => `img/${43 + i}.jpg`);
     const part2 = Array.from({ length: 53 - 50 + 1 }, (_, i) => `img/${50 + i}.jpg`);
     const part3 = Array.from({ length: 64 - 54 + 1 }, (_, i) => `img/${54 + i}.jpg`);
@@ -17,11 +14,9 @@ const images = {
   house7: Array.from({ length: 89 - 86 + 1 }, (_, i) => `img/${86 + i}.jpg`), // 86-89
   house8: Array.from({ length: 96 - 90 + 1 }, (_, i) => `img/${90 + i}.jpg`), // 90-96
 
-  // Дома в процессе строительства
   construction1: Array.from({ length: 114 - 97 + 1 }, (_, i) => `img/${97 + i}.jpg`), // 97-114
   construction2: Array.from({ length: 129 - 115 + 1 }, (_, i) => `img/${115 + i}.jpg`), // 115-129
 
-  // Другие виды работ
   brickwork: Array.from({ length: 11 - 1 + 1 }, (_, i) => `img/${1 + i}.jpg`), // 1-11
   metal: Array.from({ length: 16 - 12 + 1 }, (_, i) => `img/${12 + i}.jpg`), // 12-16
   church: Array.from({ length: 25 - 17 + 1 }, (_, i) => `img/${17 + i}.jpg`), // 17-25
@@ -37,7 +32,6 @@ function openGallery(imagesArray) {
 // Готовые дома
 const housesGrid = document.getElementById("housesGrid");
 if (housesGrid) {
-  // house1, house3, house4, house5, house6, house7, house8 (всего 7 карточек)
   const houseKeys = ["house1", "house3", "house4", "house5", "house6", "house7", "house8"];
   houseKeys.forEach((key, index) => {
     const firstImage = images[key][0];
@@ -53,7 +47,7 @@ if (housesGrid) {
   });
 }
 
-// Дома в процессе строительства
+// Дома в процессе
 const constructionGrid = document.getElementById("constructionGrid");
 if (constructionGrid) {
   const constructionKeys = ["construction1", "construction2"];
@@ -102,5 +96,47 @@ document.addEventListener("click", (e) => {
   const imageArray = images[category];
   if (imageArray && imageArray.length) {
     openGallery(imageArray);
+  }
+});
+
+// Бургер-меню
+const burger = document.getElementById("burger");
+const nav = document.getElementById("nav");
+const overlay = document.getElementById("overlay");
+
+function closeMenu() {
+  burger.classList.remove("active");
+  nav.classList.remove("active");
+  overlay.classList.remove("active");
+  document.body.style.overflow = ""; // восстанавливаем скролл
+}
+
+function openMenu() {
+  burger.classList.add("active");
+  nav.classList.add("active");
+  overlay.classList.add("active");
+  document.body.style.overflow = "hidden"; // запрещаем скролл фона
+}
+
+burger.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (nav.classList.contains("active")) {
+    closeMenu();
+  } else {
+    openMenu();
+  }
+});
+
+overlay.addEventListener("click", closeMenu);
+
+// Закрытие при клике на ссылки в меню
+nav.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", closeMenu);
+});
+
+// Закрытие при изменении размера окна (если стали десктопом)
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 768 && nav.classList.contains("active")) {
+    closeMenu();
   }
 });
