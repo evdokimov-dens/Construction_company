@@ -1,75 +1,87 @@
-// Инициализация Fancybox
 Fancybox.bind("[data-fancybox]", {});
 
-// Каталог изображений (пути к фото в папке img)
 const images = {
-  // Готовые дома (массивы фото)
+  // Готовые дома (после перераспределения)
   house1: Array.from({ length: 42 - 37 + 1 }, (_, i) => `img/${37 + i}.jpg`), // 37-42
-  house2: Array.from({ length: 49 - 43 + 1 }, (_, i) => `img/${43 + i}.jpg`), // 43-49
-  house3: Array.from({ length: 53 - 50 + 1 }, (_, i) => `img/${50 + i}.jpg`), // 50-53
-  house4: Array.from({ length: 69 - 54 + 1 }, (_, i) => `img/${54 + i}.jpg`), // 54-69
+  // house2 удалён, его фото и часть house4 перенесены в house3
+  house3: (() => {
+    // 43-49 (бывший house2) + 50-53 (исходный house3) + 54-64 (из house4)
+    const part1 = Array.from({ length: 49 - 43 + 1 }, (_, i) => `img/${43 + i}.jpg`);
+    const part2 = Array.from({ length: 53 - 50 + 1 }, (_, i) => `img/${50 + i}.jpg`);
+    const part3 = Array.from({ length: 64 - 54 + 1 }, (_, i) => `img/${54 + i}.jpg`);
+    return [...part1, ...part2, ...part3];
+  })(),
+  house4: Array.from({ length: 69 - 65 + 1 }, (_, i) => `img/${65 + i}.jpg`), // 65-69
   house5: Array.from({ length: 76 - 70 + 1 }, (_, i) => `img/${70 + i}.jpg`), // 70-76
   house6: Array.from({ length: 85 - 77 + 1 }, (_, i) => `img/${77 + i}.jpg`), // 77-85
   house7: Array.from({ length: 89 - 86 + 1 }, (_, i) => `img/${86 + i}.jpg`), // 86-89
   house8: Array.from({ length: 96 - 90 + 1 }, (_, i) => `img/${90 + i}.jpg`), // 90-96
-  // Другие работы
+
+  // Дома в процессе строительства
+  construction1: Array.from({ length: 114 - 97 + 1 }, (_, i) => `img/${97 + i}.jpg`), // 97-114
+  construction2: Array.from({ length: 129 - 115 + 1 }, (_, i) => `img/${115 + i}.jpg`), // 115-129
+
+  // Другие виды работ
   brickwork: Array.from({ length: 11 - 1 + 1 }, (_, i) => `img/${1 + i}.jpg`), // 1-11
   metal: Array.from({ length: 16 - 12 + 1 }, (_, i) => `img/${12 + i}.jpg`), // 12-16
   church: Array.from({ length: 25 - 17 + 1 }, (_, i) => `img/${17 + i}.jpg`), // 17-25
   retaining: Array.from({ length: 36 - 26 + 1 }, (_, i) => `img/${26 + i}.jpg`), // 26-36
+  kpp: Array.from({ length: 139 - 130 + 1 }, (_, i) => `img/${130 + i}.jpg`), // 130-139
 };
 
-// Функция для открытия галереи Fancybox с массивом изображений
 function openGallery(imagesArray) {
   const slides = imagesArray.map((src) => ({ src, type: "image" }));
   Fancybox.show(slides);
 }
 
-// Создание карточек готовых домов
+// Готовые дома
 const housesGrid = document.getElementById("housesGrid");
 if (housesGrid) {
-  const houseNames = [
-    "Дом в лесном массиве, 150 м²",
-    "Коттедж с террасой, 200 м²",
-    "Современный дом из газобетона, 180 м²",
-    "Дом в скандинавском стиле, 220 м²",
-    "Кирпичный особняк, 300 м²",
-    "Дом с мансардой, 160 м²",
-    "Уютный дом для семьи, 140 м²",
-    "Дом с панорамными окнами, 190 м²",
-  ];
-  for (let i = 1; i <= 8; i++) {
-    const houseKey = `house${i}`;
-    const firstImage = images[houseKey][0]; // первое фото
+  // house1, house3, house4, house5, house6, house7, house8 (всего 7 карточек)
+  const houseKeys = ["house1", "house3", "house4", "house5", "house6", "house7", "house8"];
+  houseKeys.forEach((key, index) => {
+    const firstImage = images[key][0];
     const card = document.createElement("div");
     card.className = "project-card";
     card.innerHTML = `
-            <img src="${firstImage}" alt="Дом ${i}" class="project-card__image" loading="lazy">
+            <img src="${firstImage}" alt="Готовый дом ${index + 1}" class="project-card__image" loading="lazy">
             <div class="project-card__content">
-                <h3 class="project-card__title">${houseNames[i - 1]}</h3>
-                <button class="project-card__btn" data-category="${houseKey}">Смотреть фото →</button>
+                <button class="project-card__btn" data-category="${key}">Смотреть фото →</button>
             </div>
         `;
     housesGrid.appendChild(card);
-  }
+  });
 }
 
-// Создание карточек других работ
+// Дома в процессе строительства
+const constructionGrid = document.getElementById("constructionGrid");
+if (constructionGrid) {
+  const constructionKeys = ["construction1", "construction2"];
+  constructionKeys.forEach((key, index) => {
+    const firstImage = images[key][0];
+    const card = document.createElement("div");
+    card.className = "project-card";
+    card.innerHTML = `
+            <img src="${firstImage}" alt="Дом в процессе ${index + 1}" class="project-card__image" loading="lazy">
+            <div class="project-card__content">
+                <button class="project-card__btn" data-category="${key}">Смотреть фото →</button>
+            </div>
+        `;
+    constructionGrid.appendChild(card);
+  });
+}
+
+// Другие работы
 const servicesGrid = document.getElementById("servicesGrid");
 if (servicesGrid) {
   const services = [
-    {
-      key: "brickwork",
-      title: "Кирпичная кладка",
-      desc: "Качественная кладка любой сложности",
-      icon: "fa-trowel-bricks",
-    },
+    { key: "brickwork", title: "Кирпичная кладка", desc: "Качественная кладка любой сложности", icon: "fa-cubes" },
     { key: "metal", title: "Металлоконструкции", desc: "Сварочные работы, навесы, фермы", icon: "fa-wrench" },
     { key: "church", title: "Реконструкция храма", desc: "Восстановление и реставрация", icon: "fa-church" },
-    { key: "retaining", title: "Подпорные стены", desc: "Укрепление грунта, дренаж", icon: "fa-mountain" },
+    { key: "retaining", title: "Подпорные стены", desc: "Дренаж", icon: "fa-mountain" },
+    { key: "kpp", title: "КПП из сэндвич-панелей", desc: "Изготовление и монтаж под ключ", icon: "fa-warehouse" },
   ];
   services.forEach((service) => {
-    const firstImage = images[service.key][0];
     const card = document.createElement("div");
     card.className = "service-card";
     card.innerHTML = `
@@ -82,7 +94,7 @@ if (servicesGrid) {
   });
 }
 
-// Обработчик кликов на кнопки "Смотреть фото" и "Показать фото"
+// Открытие галереи
 document.addEventListener("click", (e) => {
   const btn = e.target.closest("[data-category]");
   if (!btn) return;
@@ -91,21 +103,4 @@ document.addEventListener("click", (e) => {
   if (imageArray && imageArray.length) {
     openGallery(imageArray);
   }
-});
-
-// Обработка формы обратной связи (имитация отправки)
-const contactForm = document.getElementById("contactForm");
-if (contactForm) {
-  contactForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    // Здесь можно собрать данные и отправить через fetch
-    // Пока просто покажем уведомление
-    alert("Спасибо! Мы свяжемся с вами в ближайшее время.");
-    contactForm.reset();
-  });
-}
-
-// Кнопка "Заказать звонок" в шапке (прокрутка к форме)
-document.getElementById("callbackBtn")?.addEventListener("click", () => {
-  document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
 });

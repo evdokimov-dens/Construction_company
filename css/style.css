@@ -1,9 +1,8 @@
-/* Переменные пастельной палитры */
 :root {
-  --primary: #8aa9b9; /* приглушенный голубой */
+  --primary: #8aa9b9;
   --primary-light: #b3c9d6;
-  --secondary: #d4c5b9; /* песочный */
-  --accent: #c7b198; /* теплый бежевый */
+  --secondary: #d4c5b9;
+  --accent: #c7b198;
   --text-dark: #4a4a4a;
   --text-light: #6b6b6b;
   --bg-light: #f9f6f2;
@@ -48,7 +47,13 @@ body {
 
 .logo {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo__img {
+  height: 70px;
+  width: auto;
 }
 
 .logo__name {
@@ -56,11 +61,6 @@ body {
   font-weight: 700;
   color: var(--primary);
   letter-spacing: -0.5px;
-}
-
-.logo__year {
-  font-size: 0.8rem;
-  color: var(--text-light);
 }
 
 .header__contacts {
@@ -95,19 +95,20 @@ body {
   opacity: 0.7;
 }
 
-.header__callback-btn {
-  background: var(--primary);
-  color: white;
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
   border: none;
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-size: 0.9rem;
   cursor: pointer;
-  transition: background 0.2s;
 }
 
-.header__callback-btn:hover {
-  background: var(--primary-light);
+.burger span {
+  width: 25px;
+  height: 3px;
+  background: var(--text-dark);
+  border-radius: 3px;
 }
 
 /* Навигация */
@@ -135,24 +136,7 @@ body {
   border-bottom-color: white;
 }
 
-/* Бургер (скрыт на десктопе) */
-.burger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.burger span {
-  width: 25px;
-  height: 3px;
-  background: var(--text-dark);
-  border-radius: 3px;
-}
-
-/* Hero секция */
+/* Hero */
 .hero {
   padding: 60px 0;
   background: linear-gradient(135deg, #f9f6f2 0%, #ece3da 100%);
@@ -222,15 +206,6 @@ body {
   color: white;
 }
 
-.btn--small {
-  padding: 8px 20px;
-  font-size: 0.9rem;
-}
-
-.btn--full {
-  width: 100%;
-}
-
 .hero__image img {
   width: 100%;
   height: auto;
@@ -255,7 +230,7 @@ body {
   font-size: 1.1rem;
 }
 
-/* Проекты (готовые дома) */
+/* Готовые дома и дома в процессе (одинаковые стили) */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -283,12 +258,7 @@ body {
 
 .project-card__content {
   padding: 20px;
-}
-
-.project-card__title {
-  font-size: 1.2rem;
-  margin-bottom: 10px;
-  color: var(--text-dark);
+  text-align: center;
 }
 
 .project-card__btn {
@@ -361,6 +331,42 @@ body {
   color: white;
 }
 
+/* Все услуги */
+.all-services {
+  padding: 60px 0;
+  background: var(--white);
+}
+
+.all-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.all-service-item {
+  background: var(--bg-light);
+  padding: 20px;
+  border-radius: 20px;
+  text-align: center;
+  font-weight: 500;
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.all-service-item i {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+.all-service-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
 /* Преимущества */
 .advantages {
   background: white;
@@ -395,40 +401,70 @@ body {
   font-size: 0.95rem;
 }
 
-/* Этапы */
+/* Этапы строительства (слайдер) */
 .steps-title {
   text-align: center;
   font-size: 1.8rem;
   margin: 40px 0 20px;
 }
 
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+.steps-slider {
+  display: flex;
+  overflow-x: auto;
   gap: 20px;
+  padding: 20px 0 30px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
 }
 
-.step {
-  text-align: center;
+.steps-slider .step {
+  flex: 0 0 auto;
+  width: 180px;
   background: var(--bg-light);
-  padding: 20px;
   border-radius: 20px;
+  padding: 25px 15px;
+  text-align: center;
+  scroll-snap-align: start;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.steps-slider .step:hover {
+  transform: translateY(-5px);
+}
+
+.step-icon {
+  font-size: 2.2rem;
+  color: var(--primary);
+  margin-bottom: 10px;
 }
 
 .step-number {
   display: inline-block;
-  width: 40px;
-  height: 40px;
+  width: 30px;
+  height: 30px;
   background: var(--primary);
   color: white;
   border-radius: 50%;
-  line-height: 40px;
+  line-height: 30px;
   font-weight: 700;
   margin-bottom: 10px;
+  font-size: 0.9rem;
 }
 
 .step p {
+  font-size: 0.9rem;
   color: var(--text-dark);
+}
+
+/* Стилизация скроллбара (опционально) */
+.steps-slider::-webkit-scrollbar {
+  height: 6px;
+}
+
+.steps-slider::-webkit-scrollbar-thumb {
+  background: var(--primary-light);
+  border-radius: 10px;
 }
 
 /* Контакты */
@@ -439,9 +475,13 @@ body {
 
 .contact__container {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  align-items: start;
+  grid-template-columns: 1fr;
+  justify-items: center;
+}
+
+.contact__info {
+  max-width: 600px;
+  text-align: center;
 }
 
 .contact__title {
@@ -456,6 +496,8 @@ body {
 
 .contact__list {
   list-style: none;
+  text-align: left;
+  display: inline-block;
 }
 
 .contact__list li {
@@ -481,42 +523,41 @@ body {
   font-size: 1.2rem;
 }
 
-.contact__form {
-  background: white;
-  padding: 30px;
-  border-radius: 30px;
-  box-shadow: var(--shadow);
+.contact__qr {
+  margin-top: 30px;
 }
 
-.contact__form input,
-.contact__form textarea {
-  width: 100%;
-  padding: 12px 20px;
-  margin-bottom: 20px;
-  border: 1px solid #ddd;
-  border-radius: 30px;
-  font-family: inherit;
-  transition: border 0.2s;
+.contact__qr p {
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--text-dark);
 }
 
-.contact__form input:focus,
-.contact__form textarea:focus {
-  outline: none;
-  border-color: var(--primary);
-}
-
-.form-agreement {
+.qr-grid {
   display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-  font-size: 0.85rem;
-  color: var(--text-light);
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
-.form-agreement input {
-  width: auto;
-  margin-bottom: 0;
+.qr-grid a {
+  display: block;
+  width: 150px;
+  height: 150px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s;
+}
+
+.qr-grid a:hover {
+  transform: scale(1.05);
+}
+
+.qr-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Футер */
@@ -528,8 +569,8 @@ body {
 
 .footer__container {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 30px;
+  grid-template-columns: 1fr;
+  text-align: center;
 }
 
 .footer a {
@@ -542,14 +583,14 @@ body {
   color: white;
 }
 
-.footer .logo__name,
-.footer .logo__year {
+.footer .logo__name {
   color: white;
 }
 
 .footer__socials {
   display: flex;
   gap: 15px;
+  justify-content: center;
   margin-top: 15px;
 }
 
@@ -557,29 +598,24 @@ body {
   font-size: 1.4rem;
 }
 
-.footer__links h4 {
-  margin-bottom: 15px;
-  font-size: 1.1rem;
-}
-
-.footer__links ul {
-  list-style: none;
-}
-
-.footer__links li {
-  margin-bottom: 8px;
-  color: #ccc;
-}
-
 .footer__policy {
-  text-align: right;
   font-size: 0.9rem;
   color: #aaa;
 }
-
-.footer__policy a {
-  display: inline-block;
-  margin-top: 10px;
+.footer__info {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 10px;
+}
+.logo_f {
+  display: flex;
+  align-items: end;
+  gap: 20px;
+}
+.logo__img_f {
+  width: 220px;
+  height: 110px;
 }
 
 /* Адаптивность */
@@ -590,27 +626,17 @@ body {
   .advantages-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .footer__container {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-  .footer__policy {
-    text-align: center;
-  }
-  .contact__container {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 768px) {
   .header__contacts {
-    display: none; /* Скрываем на мобильных, будем использовать бургер */
+    display: none;
   }
   .burger {
     display: flex;
   }
   .nav {
-    display: none; /* Меню будет выезжать по клику, но для простоты мы не реализуем сложную анимацию, можно просто сделать скрытым. В реальном проекте лучше добавить toggle. */
+    display: none;
   }
   .hero__container {
     grid-template-columns: 1fr;
@@ -637,7 +663,8 @@ body {
   .advantages-grid {
     grid-template-columns: 1fr;
   }
-  .steps-grid {
-    grid-template-columns: 1fr;
+  .qr-grid a {
+    width: 120px;
+    height: 120px;
   }
 }
