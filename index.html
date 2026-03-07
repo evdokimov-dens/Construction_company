@@ -30,6 +30,12 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <!-- Плавающая кнопка призыва -->
+    <a href="#contact" class="floating-call" title="Свяжитесь с нами">
+      <i class="fas fa-phone-alt"></i>
+      <span>Связаться</span>
+    </a>
+
     <header class="header">
       <div class="container header__container">
         <div class="logo">
@@ -65,8 +71,6 @@
         </div>
       </nav>
     </header>
-    <!-- Оверлей для мобильного меню -->
-    <div class="overlay" id="overlay"></div>
 
     <main>
       <!-- Hero секция -->
@@ -103,7 +107,7 @@
         <div class="container">
           <h2 class="section-title">Дома на разных этапах строительства</h2>
           <p class="section-subtitle">Посмотрите, как мы строим — от фундамента до отделки</p>
-          <div class="projects-grid" id="constructionGrid"></div>
+          <div class="projects-grid construction-grid" id="constructionGrid"></div>
         </div>
       </section>
 
@@ -244,7 +248,7 @@
       <div class="container footer__container">
         <div class="footer__info">
           <div class="logo">
-            <img src="img/logo.jpg" alt="СК ДомСтрой" class="logo__img" />
+            <span class="logo__name">СК ДомСтрой</span>
           </div>
           <p class="footer__address">Пермский край, пос. Пальники, пер. Тихий, д. 12</p>
           <p class="footer__phone"><a href="tel:+79123456789">+7 (912) 345-67-89</a></p>

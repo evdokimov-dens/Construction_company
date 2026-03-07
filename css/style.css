@@ -52,7 +52,7 @@ body {
 }
 
 .logo__img {
-  height: 100px;
+  height: 70px;
   width: auto;
 }
 
@@ -95,6 +95,7 @@ body {
   opacity: 0.7;
 }
 
+/* Бургер */
 .burger {
   display: none;
   flex-direction: column;
@@ -102,7 +103,7 @@ body {
   background: none;
   border: none;
   cursor: pointer;
-  z-index: 101;
+  z-index: 110;
 }
 
 .burger span {
@@ -110,32 +111,32 @@ body {
   height: 3px;
   background: var(--text-dark);
   border-radius: 3px;
-  transition: all 0.3s ease;
+  transition: 0.2s;
 }
 
-/* Анимация бургера в крестик */
 .burger.active span:nth-child(1) {
   transform: rotate(45deg) translate(5px, 5px);
 }
+
 .burger.active span:nth-child(2) {
   opacity: 0;
 }
+
 .burger.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(7px, -6px);
+  transform: rotate(-45deg) translate(5px, -5px);
 }
 
-/* Навигация на десктопе */
+/* Навигация */
 .nav {
   background: var(--primary);
   padding: 10px 0;
-  transition: transform 0.3s ease;
+  transition: 0.3s;
 }
 
 .nav__list {
   display: flex;
   list-style: none;
   gap: 30px;
-  justify-content: center;
 }
 
 .nav__list a {
@@ -151,52 +152,61 @@ body {
   border-bottom-color: white;
 }
 
-/* Оверлей для мобильного меню */
-.overlay {
-  display: none;
+/* Плавающая кнопка призыва */
+.floating-call {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  z-index: 99;
+  bottom: 30px;
+  right: 30px;
+  background: var(--primary);
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.floating-call i {
+  font-size: 24px;
+  transition: 0.3s;
+}
+
+.floating-call span {
+  position: absolute;
+  white-space: nowrap;
+  background: var(--primary);
+  padding: 8px 15px;
+  border-radius: 30px;
+  right: 70px;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  pointer-events: none;
+  transition: 0.3s;
+  font-size: 14px;
+  font-weight: 500;
 }
 
-.overlay.active {
-  display: block;
+.floating-call:hover {
+  width: auto;
+  border-radius: 40px;
+  padding: 0 20px 0 50px;
+}
+
+.floating-call:hover i {
+  margin-right: 10px;
+}
+
+.floating-call:hover span {
   opacity: 1;
-}
-
-/* Адаптив */
-@media (max-width: 768px) {
-  .header__contacts {
-    display: none; /* скрываем контакты на мобильных */
-  }
-  .burger {
-    display: flex;
-  }
-  .nav {
-    position: fixed;
-    top: 80px; /* высота шапки */
-    left: 0;
-    width: 100%;
-    background: var(--primary);
-    transform: translateY(-150%);
-    z-index: 100;
-    padding: 20px 0;
-    box-shadow: var(--shadow);
-  }
-  .nav.active {
-    transform: translateY(0);
-  }
-  .nav__list {
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-  }
+  position: static;
+  background: transparent;
+  padding: 0;
+  right: auto;
 }
 
 /* Hero */
@@ -299,6 +309,26 @@ body {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 30px;
   margin-top: 20px;
+}
+
+/* Специально для блока "Дома на разных этапах" - два блока по краям */
+.construction-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.construction-grid .project-card {
+  width: calc(50% - 10px);
+  min-width: 280px;
+  flex-grow: 0;
+}
+
+@media (max-width: 600px) {
+  .construction-grid .project-card {
+    width: 100%;
+  }
 }
 
 .project-card {
@@ -684,6 +714,32 @@ body {
 }
 
 @media (max-width: 768px) {
+  .header__contacts {
+    display: none;
+  }
+  .burger {
+    display: flex;
+  }
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--primary);
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+  }
+  .nav.active {
+    max-height: 300px;
+    padding: 10px 0;
+  }
+  .nav__list {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
   .hero__container {
     grid-template-columns: 1fr;
     text-align: center;
